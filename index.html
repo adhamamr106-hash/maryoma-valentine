@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maryoma's Valentine ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: #ffe4e9;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden; /* منع السكرول */
+            text-align: center;
+        }
+
+        /* تنسيق النصوص */
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #d32f2f;
+            font-size: 3rem;
+            margin: 20px;
+            z-index: 10;
+        }
+
+        /* تنسيق الصور */
+        img {
+            width: 200px;
+            border-radius: 15px;
+            margin-bottom: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* حاوية الأزرار */
+        .buttons {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* تنسيق الأزرار العام */
+        button {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* زرار Yes */
+        #yesBtn {
+            background-color: #ff4081;
+            color: white;
+            box-shadow: 0 4px 10px rgba(255, 64, 129, 0.4);
+        }
+        
+        #yesBtn:hover {
+            transform: scale(1.1);
+            background-color: #f50057;
+        }
+
+        /* زرار No */
+        #noBtn {
+            background-color: #fff;
+            color: #d32f2f;
+            border: 2px solid #ff4081;
+        }
+
+        /* شاشة النهاية (مخفية في البداية) */
+        #success-screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #ffc1e3;
+            z-index: 100;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="question-screen">
+        <img src="https://media.tenor.com/K2OGkvMtaikAAAAi/mocha-bear.gif" alt="cute bear">
+        <h1>Maryoma, Will you be my Valentine? 🌹</h1>
+        
+        <div class="buttons">
+            <button id="yesBtn" onclick="acceptLove()">Yes! 😍</button>
+            <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()">No 😢</button>
+        </div>
+    </div>
+
+    <div id="success-screen">
+        <img src="https://media.tenor.com/gUiu1zyxfzYAAAAi/bear-kiss-bear-kisses.gif" alt="kiss">
+        <h1>Yay! I Love You! ❤️</h1>
+    </div>
+
+    <script>
+        let noBtn = document.getElementById("noBtn");
+        let yesBtn = document.getElementById("yesBtn");
+        
+        // رسائل متغيرة لزرار No
+        const messages = [
+            "Are you sure?", 
+            "Really sure?", 
+            "Think again!", 
+            "Last chance!", 
+            "Surely not?", 
+            "You might regret this!", 
+            "Give it another thought!", 
+            "Are you absolutely certain?", 
+            "This could be a mistake!", 
+            "Have a heart!", 
+            "Don't be so cold!", 
+            "Change of heart?", 
+            "Wouldn't you reconsider?", 
+            "Is that your final answer?", 
+            "You're breaking my heart ;(", 
+            "Plsss? :(", 
+            "You're breaking my heart 💔",
+            "Just say YES! 😂"
+        ];
+        
+        let messageIndex = 0;
+
+        function moveButton() {
+            // 1. تغيير مكان زرار No بشكل عشوائي (Fixed Position)
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.position = "fixed"; // بنخليه Fixed عشان يتحرك في الشاشة كلها
+            noBtn.style.left = x + "px";
+            noBtn.style.top = y + "px";
+
+            // 2. تغيير الكلام اللي جوه الزرار
+            noBtn.innerText = messages[messageIndex];
+            messageIndex = (messageIndex + 1) % messages.length;
+
+            // 3. تكبير زرار Yes
+            let currentSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+            yesBtn.style.fontSize = (currentSize * 1.2) + "px";
+            
+            // تكبير حجم الزرار نفسه (Padding)
+            let currentPadding = parseFloat(window.getComputedStyle(yesBtn).padding);
+            yesBtn.style.padding = (currentPadding * 1.1) + "px " + (currentPadding * 1.2) + "px";
+        }
+
+        function acceptLove() {
+            document.getElementById("question-screen").style.display = "none";
+            document.getElementById("success-screen").style.display = "flex";
+        }
+    </script>
+
+</body>
+</html>
